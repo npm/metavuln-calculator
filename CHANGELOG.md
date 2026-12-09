@@ -1,5 +1,12 @@
 # Changelog
 
+## [10.0.1](https://github.com/npm/metavuln-calculator/compare/v10.0.0...v10.0.1) (2026-12-02)
+### Dependencies
+* [`6f4313e`](https://github.com/npm/metavuln-calculator/commit/6f4313e50cba62bebc0048a3c72a4980695c89c9) [#201](https://github.com/npm/metavuln-calculator/pull/201) `pacote@22.0.2` (@jeffkl)
+* [`7edad71`](https://github.com/npm/metavuln-calculator/commit/7edad71e190c654a1891a00c827b0ca930a765c5) [#201](https://github.com/npm/metavuln-calculator/pull/201) `cacache@21.0.2` (@jeffkl)
+### Chores
+* [`119ab9d`](https://github.com/npm/metavuln-calculator/commit/119ab9d3a22dff6f1492f2556ec5e8077a3c6db1) [#195](https://github.com/npm/metavuln-calculator/pull/195) bump @npmcli/template-oss from 5.1.0 to 5.1.1 (#195) (@dependabot[bot], @npm-cli-bot)
+
 ## [10.0.0](https://github.com/npm/metavuln-calculator/compare/v9.0.3...v10.0.0) (2026-06-15)
 ### ⚠️ BREAKING CHANGES
 * `@npmcli/metavuln-calculator` now supports node `^22.22.2 || ^24.15.0 || >=26.0.0`
