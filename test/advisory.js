@@ -273,6 +273,28 @@ t.test('load with empty packument', t => {
   t.end()
 })
 
+t.test('bundled metavuln with a cached source and no published versions', t => {
+  const fresh = new Advisory('semver', advisories.semver)
+  fresh.load({}, packuments.semver)
+  const source = new Advisory('semver', advisories.semver)
+  source.load(JSON.parse(JSON.stringify(fresh)), packuments.semver)
+  t.equal(source.updated, false)
+
+  const dep = new Advisory('dep', source)
+  dep.load({}, { name: 'dep', versions: {} })
+  const parent = new Advisory('parent', dep)
+  parent.load({}, {
+    name: 'parent',
+    versions: {
+      '1.0.0': { dependencies: { dep: '^1.0.0' }, bundleDependencies: ['dep'] },
+    },
+  })
+
+  t.equal(dep.range, '<0.0.0-0')
+  t.same(parent.vulnerableVersions, [])
+  t.end()
+})
+
 t.test('load with no package version in packument', t => {
   const v = new Advisory('semver', advisories.semver)
   v.load({}, { name: 'semver' })
